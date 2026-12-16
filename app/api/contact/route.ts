@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { contactFormSchema, PHOTO_LIMITS } from "@/lib/contact-schema";
+import { sendGmailMessage } from "@/lib/gmail";
 import { contactInfo } from "@/lib/site-data";
-
-export const runtime = "nodejs";
 
 const { SMTP_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, CONTACT_TO } = process.env;
 
@@ -70,49 +68,46 @@ export async function POST(request: Request) {
   const phone = tel ? `${telCountry} ${tel}` : "Non renseigné";
   const message = msg?.trim() ? msg.trim() : "Aucun message.";
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      type: "OAuth2",
-      user: SMTP_USER,
-      clientId: GMAIL_CLIENT_ID,
-      clientSecret: GMAIL_CLIENT_SECRET,
-      refreshToken: GMAIL_REFRESH_TOKEN,
-    },
-  });
-
   try {
-    await transporter.sendMail({
-      from: `Site Élégance Paysage <${SMTP_USER}>`,
-      to: CONTACT_TO || contactInfo.email,
-      replyTo: `${nom} <${email}>`,
-      subject: `Nouvelle demande — ${service} — ${nom}`,
-      text: [
-        `Nom      : ${nom}`,
-        `Email    : ${email}`,
-        `Téléphone: ${phone}`,
-        `Demande  : ${service}`,
-        "",
-        "Message :",
-        message,
-        "",
-        attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe.",
-      ].join("\n"),
-      html: `
-        <h2 style="margin:0 0 12px">Nouvelle demande de contact</h2>
-        <table style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">
-          <tr><td style="padding:4px 12px 4px 0"><strong>Nom</strong></td><td>${escapeHtml(nom)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Téléphone</strong></td><td>${escapeHtml(phone)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Type de demande</strong></td><td>${escapeHtml(service)}</td></tr>
-        </table>
-        <p style="font-family:system-ui,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px"><strong>Message :</strong><br>${escapeHtml(message)}</p>
-        <p style="font-family:system-ui,sans-serif;font-size:13px;color:#666">${
-          attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe."
-        }</p>
-      `,
-      attachments,
-    });
+    await sendGmailMessage(
+      {
+        user: SMTP_USER,
+        clientId: GMAIL_CLIENT_ID,
+        clientSecret: GMAIL_CLIENT_SECRET,
+        refreshToken: GMAIL_REFRESH_TOKEN,
+      },
+      {
+        from: `Site Élégance Paysage <${SMTP_USER}>`,
+        to: CONTACT_TO || contactInfo.email,
+        replyTo: `${nom} <${email}>`,
+        subject: `Nouvelle demande — ${service} — ${nom}`,
+        text: [
+          `Nom      : ${nom}`,
+          `Email    : ${email}`,
+          `Téléphone: ${phone}`,
+          `Demande  : ${service}`,
+          "",
+          "Message :",
+          message,
+          "",
+          attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe.",
+        ].join("\n"),
+        html: `
+          <h2 style="margin:0 0 12px">Nouvelle demande de contact</h2>
+          <table style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">
+            <tr><td style="padding:4px 12px 4px 0"><strong>Nom</strong></td><td>${escapeHtml(nom)}</td></tr>
+            <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+            <tr><td style="padding:4px 12px 4px 0"><strong>Téléphone</strong></td><td>${escapeHtml(phone)}</td></tr>
+            <tr><td style="padding:4px 12px 4px 0"><strong>Type de demande</strong></td><td>${escapeHtml(service)}</td></tr>
+          </table>
+          <p style="font-family:system-ui,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px"><strong>Message :</strong><br>${escapeHtml(message)}</p>
+          <p style="font-family:system-ui,sans-serif;font-size:13px;color:#666">${
+            attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe."
+          }</p>
+        `,
+        attachments,
+      },
+    );
   } catch (error) {
     console.error("Contact form: sendMail failed", error);
     return NextResponse.json({ error: "L'envoi a échoué. Réessayez plus tard." }, { status: 502 });

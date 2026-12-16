@@ -4,6 +4,7 @@ type ContactEmailParams = {
   nom: string;
   email: string;
   phone: string;
+  phoneHref?: string;
   service: string;
   message: string;
   attachmentsCount: number;
@@ -39,10 +40,13 @@ export function buildContactEmailText({ nom, email, phone, service, message, att
   ].join("\n");
 }
 
-export function buildContactEmailHtml({ nom, email, phone, service, message, attachmentsCount }: ContactEmailParams) {
+export function buildContactEmailHtml({ nom, email, phone, phoneHref, service, message, attachmentsCount }: ContactEmailParams) {
   const attachmentsLabel = attachmentsCount
     ? `📎 ${attachmentsCount} photo${attachmentsCount > 1 ? "s" : ""} jointe${attachmentsCount > 1 ? "s" : ""}`
     : "Aucune photo jointe";
+  const phoneValue = phoneHref
+    ? `<a href="${escapeHtml(phoneHref)}" style="color:#242019;text-decoration:underline;">${escapeHtml(phone)}</a>`
+    : escapeHtml(phone);
 
   return `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1ecdd;padding:32px 16px;">
@@ -61,7 +65,7 @@ export function buildContactEmailHtml({ nom, email, phone, service, message, att
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               ${row("Nom", escapeHtml(nom))}
               ${row("Email", `<a href="mailto:${escapeHtml(email)}" style="color:#242019;text-decoration:underline;">${escapeHtml(email)}</a>`)}
-              ${row("Téléphone", escapeHtml(phone))}
+              ${row("Téléphone", phoneValue)}
               ${row("Demande", escapeHtml(service), true)}
             </table>
           </td>

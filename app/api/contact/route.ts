@@ -75,6 +75,7 @@ export async function POST(request: Request) {
   }
 
   const phone = tel ? `${telCountry} ${tel}` : "Non renseigné";
+  const phoneHref = tel ? `tel:${telCountry}${tel}` : undefined;
   const message = msg?.trim() ? msg.trim() : "Aucun message.";
   const logo = await fetchLogoInlineImage(new URL(request.url).origin);
 
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
         replyTo: `${nom} <${email}>`,
         subject: `Nouvelle demande — ${service} — ${nom}`,
         text: buildContactEmailText({ nom, email, phone, service, message, attachmentsCount: attachments.length }),
-        html: buildContactEmailHtml({ nom, email, phone, service, message, attachmentsCount: attachments.length }),
+        html: buildContactEmailHtml({ nom, email, phone, phoneHref, service, message, attachmentsCount: attachments.length }),
         attachments,
         inlineImages: logo ? [logo] : undefined,
       },

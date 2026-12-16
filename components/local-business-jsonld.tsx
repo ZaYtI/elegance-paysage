@@ -34,7 +34,6 @@ export function LocalBusinessJsonLd() {
       { "@type": "Person", name: "Paul Robillard" },
       { "@type": "Person", name: "Auxence Prévost" },
     ],
-    priceRange: "Devis gratuit",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services",

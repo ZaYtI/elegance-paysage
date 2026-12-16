@@ -1,19 +1,26 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { buildContactEmailHtml, buildContactEmailText, EMAIL_LOGO_CID } from "@/lib/contact-email-template";
 import { contactFormSchema, PHOTO_LIMITS } from "@/lib/contact-schema";
+import { sendGmailMessage } from "@/lib/gmail";
 import { contactInfo } from "@/lib/site-data";
 
-export const runtime = "nodejs";
+async function fetchLogoInlineImage(origin: string) {
+  try {
+    const response = await fetch(`${origin}/brand/email-logo.png`);
+    if (!response.ok) return undefined;
+    return {
+      cid: EMAIL_LOGO_CID,
+      filename: "elegance-paysage-logo.png",
+      content: Buffer.from(await response.arrayBuffer()),
+      contentType: "image/png",
+    };
+  } catch (error) {
+    console.error("Contact form: failed to fetch email logo", error);
+    return undefined;
+  }
+}
 
 const { SMTP_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, CONTACT_TO } = process.env;
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 export async function POST(request: Request) {
   if (!SMTP_USER || !GMAIL_CLIENT_ID || !GMAIL_CLIENT_SECRET || !GMAIL_REFRESH_TOKEN) {
@@ -69,50 +76,27 @@ export async function POST(request: Request) {
 
   const phone = tel ? `${telCountry} ${tel}` : "Non renseigné";
   const message = msg?.trim() ? msg.trim() : "Aucun message.";
-
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      type: "OAuth2",
-      user: SMTP_USER,
-      clientId: GMAIL_CLIENT_ID,
-      clientSecret: GMAIL_CLIENT_SECRET,
-      refreshToken: GMAIL_REFRESH_TOKEN,
-    },
-  });
+  const logo = await fetchLogoInlineImage(new URL(request.url).origin);
 
   try {
-    await transporter.sendMail({
-      from: `Site Élégance Paysage <${SMTP_USER}>`,
-      to: CONTACT_TO || contactInfo.email,
-      replyTo: `${nom} <${email}>`,
-      subject: `Nouvelle demande — ${service} — ${nom}`,
-      text: [
-        `Nom      : ${nom}`,
-        `Email    : ${email}`,
-        `Téléphone: ${phone}`,
-        `Demande  : ${service}`,
-        "",
-        "Message :",
-        message,
-        "",
-        attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe.",
-      ].join("\n"),
-      html: `
-        <h2 style="margin:0 0 12px">Nouvelle demande de contact</h2>
-        <table style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">
-          <tr><td style="padding:4px 12px 4px 0"><strong>Nom</strong></td><td>${escapeHtml(nom)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Téléphone</strong></td><td>${escapeHtml(phone)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Type de demande</strong></td><td>${escapeHtml(service)}</td></tr>
-        </table>
-        <p style="font-family:system-ui,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px"><strong>Message :</strong><br>${escapeHtml(message)}</p>
-        <p style="font-family:system-ui,sans-serif;font-size:13px;color:#666">${
-          attachments.length ? `${attachments.length} photo(s) jointe(s).` : "Aucune photo jointe."
-        }</p>
-      `,
-      attachments,
-    });
+    await sendGmailMessage(
+      {
+        user: SMTP_USER,
+        clientId: GMAIL_CLIENT_ID,
+        clientSecret: GMAIL_CLIENT_SECRET,
+        refreshToken: GMAIL_REFRESH_TOKEN,
+      },
+      {
+        from: `Site Élégance Paysage <${SMTP_USER}>`,
+        to: CONTACT_TO || contactInfo.email,
+        replyTo: `${nom} <${email}>`,
+        subject: `Nouvelle demande — ${service} — ${nom}`,
+        text: buildContactEmailText({ nom, email, phone, service, message, attachmentsCount: attachments.length }),
+        html: buildContactEmailHtml({ nom, email, phone, service, message, attachmentsCount: attachments.length }),
+        attachments,
+        inlineImages: logo ? [logo] : undefined,
+      },
+    );
   } catch (error) {
     console.error("Contact form: sendMail failed", error);
     return NextResponse.json({ error: "L'envoi a échoué. Réessayez plus tard." }, { status: 502 });

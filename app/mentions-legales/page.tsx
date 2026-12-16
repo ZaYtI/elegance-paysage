@@ -4,11 +4,16 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { contactInfo, legalInfo } from "@/lib/site-data";
 
+const title = "Mentions légales — Élégance Paysage";
+const description =
+  "Mentions légales du site Élégance Paysage : éditeur, hébergeur, propriété intellectuelle et données personnelles.";
+
 export const metadata: Metadata = {
-  title: "Mentions légales — Élégance Paysage",
-  description:
-    "Mentions légales du site Élégance Paysage : éditeur, hébergeur, propriété intellectuelle et données personnelles.",
+  title,
+  description,
   alternates: { canonical: "/mentions-legales" },
+  openGraph: { title, description, url: "/mentions-legales" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {

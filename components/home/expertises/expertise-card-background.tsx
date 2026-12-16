@@ -6,14 +6,15 @@ import styles from "./expertise-card.module.css";
 
 type ExpertiseCardBackgroundProps = {
   cardImage: SanityCardImage;
+  fallbackAlt: string;
 };
 
-export function ExpertiseCardBackground({ cardImage }: ExpertiseCardBackgroundProps) {
+export function ExpertiseCardBackground({ cardImage, fallbackAlt }: ExpertiseCardBackgroundProps) {
   return (
     <div className={styles.shot}>
       <Image
         src={urlFor(cardImage.image).width(1600).auto("format").url()}
-        alt={cardImage.alt}
+        alt={cardImage.alt || fallbackAlt}
         fill
         sizes="(max-width: 650px) 82vw, 820px"
         className="object-cover"

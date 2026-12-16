@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "elegance-paysages-vinext",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:vinext"],
+      "port": 3001
     }
   ]
 }

@@ -18,17 +18,35 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+const title = "Élégance Paysage — Robillard & Prévost | Aménagement paysager, élagage & abattage";
+const description =
+  "Création et aménagement paysager (portails, clôtures), élagage, abattage et taille de haies pour particuliers et professionnels dans un rayon de 80 km autour de Ruitz. Devis gratuit.";
+const ogImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Chantier d'aménagement paysager réalisé par Élégance Paysage",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteInfo.url),
   alternates: { canonical: "/" },
-  title: "Élégance Paysage — Robillard & Prévost | Aménagement paysager, élagage & abattage",
-  description:
-    "Création et aménagement paysager (portails, clôtures), élagage, abattage et taille de haies pour particuliers et professionnels dans un rayon de 80 km autour de Ruitz. Devis gratuit.",
+  title,
+  description,
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: "/",
     siteName: siteInfo.name,
+    title,
+    description,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage.url],
   },
   robots: isPreviewDeployment() ? { index: false, follow: false } : undefined,
 };

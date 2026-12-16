@@ -18,9 +18,9 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
-const title = "Élégance Paysage — Robillard & Prévost | Aménagement paysager, élagage & abattage";
+const title = "Élégance Paysage — Paysagiste & élagueur, Pas-de-Calais";
 const description =
-  "Création et aménagement paysager (portails, clôtures), élagage, abattage et taille de haies pour particuliers et professionnels dans un rayon de 80 km autour de Ruitz. Devis gratuit.";
+  "Aménagement paysager, élagage, abattage et taille de haies dans un rayon de 80 km autour d'Olhain. Devis gratuit.";
 const ogImage = {
   url: "/opengraph-image.jpg",
   width: 1200,

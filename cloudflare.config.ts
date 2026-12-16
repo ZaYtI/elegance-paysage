@@ -6,7 +6,7 @@ const cache = await createWorkersCacheConfig();
 export default defineConfig({
   worker: defineWorker({
     ...cache,
-    name: "elegance-paysages",
+    name: "elegance-paysage",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-16",
     compatibilityFlags: ["nodejs_compat"],

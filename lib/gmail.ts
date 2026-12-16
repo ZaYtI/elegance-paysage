@@ -38,14 +38,22 @@ function encodeHeaderWord(value: string) {
   return `=?UTF-8?B?${Buffer.from(value, "utf-8").toString("base64")}?=`;
 }
 
+function encodeAddressHeader(value: string) {
+  const match = value.match(/^(.*?)\s*(<[^>]+>)$/);
+  if (!match) return value;
+  const [, name, email] = match;
+  if (!name || /^[\x00-\x7F]*$/.test(name)) return value;
+  return `${encodeHeaderWord(name)} ${email}`;
+}
+
 function buildMimeMessage(params: SendMailParams) {
   const boundary = `boundary_${crypto.randomUUID()}`;
   const altBoundary = `alt_${crypto.randomUUID()}`;
 
   const headers = [
-    `From: ${params.from}`,
-    `To: ${params.to}`,
-    `Reply-To: ${params.replyTo}`,
+    `From: ${encodeAddressHeader(params.from)}`,
+    `To: ${encodeAddressHeader(params.to)}`,
+    `Reply-To: ${encodeAddressHeader(params.replyTo)}`,
     `Subject: ${encodeHeaderWord(params.subject)}`,
     "MIME-Version: 1.0",
     `Content-Type: multipart/mixed; boundary="${boundary}"`,

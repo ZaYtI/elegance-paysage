@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
 import { RevealOnScroll } from "@/components/layout/reveal-on-scroll";
 import { SkipIntroOffHome } from "@/components/layout/skip-intro-off-home";
 import { LocalBusinessJsonLd } from "@/components/local-business-jsonld";
@@ -66,7 +65,6 @@ export default function RootLayout({
         <RevealOnScroll />
         <SkipIntroOffHome />
         {children}
-        <Analytics />
       </body>
     </html>
   );

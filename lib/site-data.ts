@@ -159,18 +159,18 @@ export const legalInfo = {
   vatNumber: "",
   // Représentant(s) légal(aux) — directeur de la publication.
   publicationDirector: "Paul Robillard et Auxence Prévost, cogérants",
-  // Hébergeur (déploiement Vercel)
+  // Hébergeur (déploiement Cloudflare Workers)
   host: {
-    name: "Vercel Inc.",
-    address: "340 S Lemon Avenue #4133, Walnut, CA 91789, États-Unis",
-    url: "https://vercel.com",
+    name: "Cloudflare, Inc.",
+    address: "101 Townsend Street, San Francisco, CA 94107, États-Unis",
+    url: "https://www.cloudflare.com",
   },
   // Optionnel — médiateur de la consommation (obligatoire pour la vente aux particuliers)
   mediator: {
     name: "",
     url: "",
   },
-  lastUpdated: "2026-09-01",
+  lastUpdated: "2026-12-16",
 };
 
 export const brand = {

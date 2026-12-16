@@ -4,6 +4,13 @@ type Attachment = {
   contentType: string;
 };
 
+type InlineImage = {
+  cid: string;
+  filename: string;
+  content: Buffer;
+  contentType: string;
+};
+
 type SendMailParams = {
   from: string;
   to: string;
@@ -12,6 +19,7 @@ type SendMailParams = {
   text: string;
   html: string;
   attachments: Attachment[];
+  inlineImages?: InlineImage[];
 };
 
 async function getAccessToken(clientId: string, clientSecret: string, refreshToken: string) {
@@ -48,7 +56,9 @@ function encodeAddressHeader(value: string) {
 
 function buildMimeMessage(params: SendMailParams) {
   const boundary = `boundary_${crypto.randomUUID()}`;
+  const relatedBoundary = `related_${crypto.randomUUID()}`;
   const altBoundary = `alt_${crypto.randomUUID()}`;
+  const inlineImages = params.inlineImages ?? [];
 
   const headers = [
     `From: ${encodeAddressHeader(params.from)}`,
@@ -61,24 +71,46 @@ function buildMimeMessage(params: SendMailParams) {
 
   const parts: string[] = [];
 
+  const relatedParts = [
+    `--${relatedBoundary}`,
+    `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+    "",
+    `--${altBoundary}`,
+    'Content-Type: text/plain; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(params.text, "utf-8").toString("base64"),
+    "",
+    `--${altBoundary}`,
+    'Content-Type: text/html; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(params.html, "utf-8").toString("base64"),
+    "",
+    `--${altBoundary}--`,
+  ];
+
+  for (const image of inlineImages) {
+    relatedParts.push(
+      "",
+      `--${relatedBoundary}`,
+      `Content-Type: ${image.contentType}; name="${image.filename}"`,
+      "Content-Transfer-Encoding: base64",
+      `Content-ID: <${image.cid}>`,
+      `Content-Disposition: inline; filename="${image.filename}"`,
+      "",
+      image.content.toString("base64"),
+    );
+  }
+
+  relatedParts.push("", `--${relatedBoundary}--`);
+
   parts.push(
     [
       `--${boundary}`,
-      `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+      `Content-Type: multipart/related; boundary="${relatedBoundary}"`,
       "",
-      `--${altBoundary}`,
-      'Content-Type: text/plain; charset="UTF-8"',
-      "Content-Transfer-Encoding: base64",
-      "",
-      Buffer.from(params.text, "utf-8").toString("base64"),
-      "",
-      `--${altBoundary}`,
-      'Content-Type: text/html; charset="UTF-8"',
-      "Content-Transfer-Encoding: base64",
-      "",
-      Buffer.from(params.html, "utf-8").toString("base64"),
-      "",
-      `--${altBoundary}--`,
+      relatedParts.join("\r\n"),
     ].join("\r\n"),
   );
 

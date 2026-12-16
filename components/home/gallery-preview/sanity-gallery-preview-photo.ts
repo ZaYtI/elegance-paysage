@@ -22,7 +22,7 @@ export function toSanityGalleryPreviewPhoto(item: SanityGalleryPreviewItem): San
     subtitle: item.subtitle ?? "",
     isExample: item.isExample === true,
     src: urlFor(item.image).width(PREVIEW_IMAGE_WIDTH).quality(IMAGE_QUALITY).auto("format").url(),
-    alt: item.alt,
+    alt: item.alt || item.title,
     objectPosition: hotspotPosition(item.hotspot),
   };
 }

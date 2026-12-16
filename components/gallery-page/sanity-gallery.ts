@@ -8,10 +8,10 @@ const THUMBNAIL_WIDTH = 160;
 const IMAGE_QUALITY = 80;
 const TILE_SIZE_PATTERN: GalleryTileSize[] = ["big", "tall", "regular", "regular", "tall", "wide", "regular", "wide", "regular"];
 
-function toGalleryPhoto(photo: SanityPhoto): GalleryPhoto {
+function toGalleryPhoto(photo: SanityPhoto, fallbackAlt: string): GalleryPhoto {
   return {
     id: photo._key,
-    alt: photo.alt,
+    alt: photo.alt || photo.caption || fallbackAlt,
     objectPosition: hotspotPosition(photo.hotspot),
     src: urlFor(photo.image).width(COVER_WIDTH).quality(IMAGE_QUALITY).auto("format").url(),
     thumbnailSrc: urlFor(photo.image).width(THUMBNAIL_WIDTH).quality(IMAGE_QUALITY).auto("format").url(),
@@ -26,7 +26,7 @@ function toGalleryEntry(realisation: SanityRealisation, index: number): GalleryE
     categoryLabel: realisation.category.title,
     size: TILE_SIZE_PATTERN[index % TILE_SIZE_PATTERN.length],
     isExample: realisation.isExample === true,
-    photos: realisation.photos.map(toGalleryPhoto),
+    photos: realisation.photos.map((photo) => toGalleryPhoto(photo, realisation.title)),
   };
 }
 

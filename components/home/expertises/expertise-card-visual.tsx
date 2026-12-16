@@ -8,10 +8,11 @@ import type { ExpertiseCardStyle } from "./expertise-cards";
 type ExpertiseCardVisualProps = {
   card: ExpertiseCardStyle;
   cardImage: SanityCardImage | null;
+  fallbackAlt: string;
 };
 
-export function ExpertiseCardVisual({ card, cardImage }: ExpertiseCardVisualProps) {
-  if (cardImage) return <ExpertiseCardBackground cardImage={cardImage} />;
+export function ExpertiseCardVisual({ card, cardImage, fallbackAlt }: ExpertiseCardVisualProps) {
+  if (cardImage) return <ExpertiseCardBackground cardImage={cardImage} fallbackAlt={fallbackAlt} />;
 
   if (card.motif === "garden") {
     return (

@@ -16,7 +16,7 @@ export function ExpertiseCard({ service, override }: ExpertiseCardProps) {
 
   return (
     <article className={styles.card} style={{ background: style.background, color: style.color }}>
-      <ExpertiseCardVisual card={style} cardImage={card.image} />
+      <ExpertiseCardVisual card={style} cardImage={card.image} fallbackAlt={card.title} />
       <span className="text-sm">{service.num} /</span>
       <span className={styles.tag}>{card.tag}</span>
       <div>

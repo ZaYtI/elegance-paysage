@@ -88,6 +88,12 @@
   color: var(--bark-700);
 }
 
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
 .underline {
   position: relative;
 }

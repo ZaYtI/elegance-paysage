@@ -142,6 +142,23 @@ export default function MentionsLegalesPage() {
             </p>
           </section>
 
+          <section className="mt-10">
+            <h2 className="text-[1.15rem] font-heading font-medium mb-2">Conception et réalisation</h2>
+            <p className="text-[0.95rem]">
+              Ce site a été conçu et développé par{" "}
+              <strong>{legalInfo.creator.name}</strong> —{" "}
+              <a
+                className="text-sage-500 underline underline-offset-4 hover:text-paper"
+                href={legalInfo.creator.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {legalInfo.creator.url.replace("https://", "")}
+              </a>
+              .
+            </p>
+          </section>
+
           {legalInfo.mediator.name ? (
             <section className="mt-10">
               <h2 className="text-[1.15rem] font-heading font-medium mb-2">

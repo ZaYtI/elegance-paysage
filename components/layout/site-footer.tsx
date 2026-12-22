@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LogoLockup } from "@/components/logo-lockup";
-import { contactInfo, homeSectionsNav, mainNav, zoneInfo } from "@/lib/site-data";
+import { contactInfo, homeSectionsNav, legalInfo, mainNav, zoneInfo } from "@/lib/site-data";
 import { FooterColumn } from "./footer-column";
 import { FooterWordmark } from "./footer-wordmark";
 import styles from "./site-footer.module.css";
@@ -36,9 +36,19 @@ export function SiteFooter() {
         <span>
           © {currentYear} · Robillard &amp; Prévost · {zoneInfo.city}
         </span>
-        <Link href="/mentions-legales" prefetch={false} className={styles.underline}>
-          Mentions légales
-        </Link>
+        <div className={styles.bottomLinks}>
+          <Link href="/mentions-legales" prefetch={false} className={styles.underline}>
+            Mentions légales
+          </Link>
+          <a
+            href={legalInfo.creator.url}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.underline}
+          >
+            Propulsé par {legalInfo.creator.name}
+          </a>
+        </div>
       </div>
     </footer>
   );

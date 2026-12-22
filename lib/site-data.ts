@@ -170,7 +170,12 @@ export const legalInfo = {
     name: "",
     url: "",
   },
-  lastUpdated: "2026-12-16",
+  // Conception et réalisation du site
+  creator: {
+    name: "Olko Studio",
+    url: "https://olkostudio.fr",
+  },
+  lastUpdated: "2026-12-22",
 };
 
 export const brand = {

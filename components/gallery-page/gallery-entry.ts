@@ -1,12 +1,8 @@
+import type { SitePhoto } from "@/lib/panel/photo";
+
 export type GalleryTileSize = "regular" | "wide" | "tall" | "big";
 
-export type GalleryPhoto = {
-  id: string;
-  src: string;
-  thumbnailSrc: string;
-  alt: string;
-  objectPosition?: string;
-};
+export type GalleryPhoto = SitePhoto;
 
 export type GalleryCategory = {
   id: string;
@@ -19,7 +15,6 @@ export type GalleryEntry = {
   categoryId: string;
   categoryLabel: string;
   size: GalleryTileSize;
-  isExample: boolean;
   photos: GalleryPhoto[];
 };
 

@@ -1,4 +1,3 @@
-import { ExampleTag } from "@/components/ui/example-tag";
 import { cn } from "@/lib/utils";
 import { GalleryCover } from "./gallery-cover";
 import type { GalleryEntry, GalleryTileSize } from "./gallery-entry";
@@ -30,8 +29,7 @@ export function GalleryTile({ entry, appearDelaySeconds, onOpen }: GalleryTilePr
     >
       <GalleryCover entry={entry} sizes={TILE_IMAGE_SIZES} className={cn(styles.texture, "object-cover")} />
       <span className={styles.tags}>
-        <span className={styles.tag}>{entry.categoryLabel}</span>
-        {entry.isExample && <ExampleTag />}
+        {entry.categoryLabel && <span className={styles.tag}>{entry.categoryLabel}</span>}
       </span>
       <h3 className={styles.title}>{entry.title}</h3>
       <span className={styles.see} aria-hidden="true">

@@ -1,14 +1,10 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { fetchHomePage } from "@/lib/sanity/home-content";
 import { services } from "@/lib/site-data";
-import { serviceCardKeys } from "./service-card-keys";
 import { ExpertiseCard } from "./expertise-card";
 import { ExpertisesTrack } from "./expertises-track";
 import { SwipeHint } from "./swipe-hint";
 
-export async function ExpertisesSection() {
-  const homePage = await fetchHomePage();
-
+export function ExpertisesSection() {
   return (
     <ExpertisesTrack
       heading={
@@ -24,11 +20,7 @@ export async function ExpertisesSection() {
       }
     >
       {services.map((service) => (
-        <ExpertiseCard
-          key={service.icon}
-          service={service}
-          override={homePage?.[serviceCardKeys[service.icon]] ?? null}
-        />
+        <ExpertiseCard key={service.icon} service={service} />
       ))}
     </ExpertisesTrack>
   );

@@ -1,21 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { PanelImage } from "@/components/ui/panel-image";
 import { Lightbox } from "@/components/ui/lightbox/lightbox";
 import { cn } from "@/lib/utils";
-import type { SanityGalleryPreviewPhoto } from "./sanity-gallery-preview-photo";
+import type { GalleryPreviewPhoto } from "./gallery-preview-photo";
 import styles from "./gallery-preview-grid.module.css";
 
 const PREVIEW_IMAGE_SIZES = "(min-width: 1024px) 50vw, 100vw";
 
-type SanityGalleryPreviewGridProps = {
-  photos: SanityGalleryPreviewPhoto[];
+type GalleryPreviewGridProps = {
+  photos: GalleryPreviewPhoto[];
 };
 
-export function SanityGalleryPreviewGrid({
+export function GalleryPreviewGrid({
   photos,
-}: SanityGalleryPreviewGridProps) {
+}: GalleryPreviewGridProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const count = photos.length;
   const openPhoto = openIndex === null ? null : photos[openIndex];
@@ -41,14 +41,7 @@ export function SanityGalleryPreviewGrid({
               aria-label={`Agrandir : ${photo.title}`}
               onClick={() => setOpenIndex(index)}
             >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes={PREVIEW_IMAGE_SIZES}
-                className={cn(styles.media, "object-cover")}
-                style={{ objectPosition: photo.objectPosition }}
-              />
+              <PanelImage photo={photo} sizes={PREVIEW_IMAGE_SIZES} className={cn(styles.media, "object-cover")} />
             </button>
             <figcaption className={styles.caption}>
               {photo.title}
@@ -68,13 +61,7 @@ export function SanityGalleryPreviewGrid({
           onNext={showNext}
         >
           <div className="relative h-full w-full">
-            <Image
-              src={openPhoto.src}
-              alt={openPhoto.alt}
-              fill
-              sizes="100vw"
-              className="object-contain"
-            />
+            <PanelImage photo={openPhoto} sizes="100vw" className="object-contain" />
           </div>
         </Lightbox>
       )}

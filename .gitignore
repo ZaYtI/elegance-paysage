@@ -44,3 +44,6 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+
+# local secrets of the Cloudflare preview
+.dev.vars*

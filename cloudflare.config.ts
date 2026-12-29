@@ -27,8 +27,7 @@ export default defineConfig({
       CONTACT_TO: bindings.secret(),
       PANEL_SITE: bindings.text("elegance-paysage"),
       PANEL_URL: bindings.secret(),
-      PANEL_WEBHOOK_SECRET: bindings.secret(),
-      SANITY_WRITE_TOKEN: bindings.secret(),
+      PANEL_SECRET: bindings.secret(),
     },
   }),
 });

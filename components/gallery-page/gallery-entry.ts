@@ -1,4 +1,4 @@
-import type { SitePhoto } from "@/lib/panel/photo";
+import type { SitePhoto } from "@/lib/panel-photo";
 
 export type GalleryTileSize = "regular" | "wide" | "tall" | "big";
 

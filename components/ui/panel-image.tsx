@@ -1,4 +1,4 @@
-import type { SitePhoto } from "@/lib/panel/photo";
+import type { SitePhoto } from "@/lib/panel-photo";
 import { cn } from "@/lib/utils";
 
 type PanelImageProps = {

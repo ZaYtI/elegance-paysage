@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PanelImage } from "@/components/ui/panel-image";
 import type { GalleryEntry } from "./gallery-entry";
 
 type GalleryCoverProps = {
@@ -10,14 +10,5 @@ type GalleryCoverProps = {
 export function GalleryCover({ entry, sizes, className }: GalleryCoverProps) {
   const [cover] = entry.photos;
 
-  return (
-    <Image
-      src={cover.src}
-      alt={cover.alt}
-      fill
-      sizes={sizes}
-      className={className}
-      style={{ objectPosition: cover.objectPosition }}
-    />
-  );
+  return <PanelImage photo={cover} sizes={sizes} className={className} />;
 }

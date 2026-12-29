@@ -25,8 +25,9 @@ export default defineConfig({
       GMAIL_CLIENT_SECRET: bindings.secret(),
       GMAIL_REFRESH_TOKEN: bindings.secret(),
       CONTACT_TO: bindings.secret(),
-      SANITY_REVALIDATE_SECRET: bindings.secret(),
-      SANITY_WRITE_TOKEN: bindings.secret(),
+      PANEL_SITE: bindings.secret(),
+      PANEL_URL: bindings.secret(),
+      PANEL_SECRET: bindings.secret(),
     },
   }),
 });

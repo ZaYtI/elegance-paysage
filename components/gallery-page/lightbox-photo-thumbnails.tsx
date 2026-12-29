@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PanelImage } from "@/components/ui/panel-image";
 import type { GalleryPhoto } from "./gallery-entry";
 import styles from "./lightbox-thumbnails.module.css";
 
@@ -20,7 +20,7 @@ export function LightboxPhotoThumbnails({ photos, currentIndex, onSelect }: Ligh
           aria-label={`Photo ${index + 1}`}
           onClick={() => onSelect(index)}
         >
-          <Image src={photo.thumbnailSrc} alt="" fill sizes="58px" className="object-cover" style={{ objectPosition: photo.objectPosition }} />
+          <PanelImage photo={{ alt: "", src: photo.thumbnailSrc, srcSet: "" }} sizes="58px" className="object-cover" />
         </button>
       ))}
     </div>

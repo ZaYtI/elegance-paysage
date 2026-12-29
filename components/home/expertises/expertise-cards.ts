@@ -1,4 +1,6 @@
+import type { StaticImageData } from "next/image";
 import type { Service } from "@/lib/site-data";
+import creationPhoto from "./creation.webp";
 
 export type ExpertiseMotif = "leaves" | "rings" | "bars" | "garden";
 
@@ -9,6 +11,7 @@ export type ExpertiseCardStyle = {
   motif: ExpertiseMotif;
   motifColor?: string;
   motifOpacity?: number;
+  photo?: { alt: string; image: StaticImageData };
 };
 
 export const expertiseCardStyles: Record<Service["icon"], ExpertiseCardStyle> = {
@@ -17,6 +20,7 @@ export const expertiseCardStyles: Record<Service["icon"], ExpertiseCardStyle> = 
     background: "#3c342b",
     color: "#ffffff",
     motif: "garden",
+    photo: { alt: "Enrochement, bordures et paillage le long d'un talus", image: creationPhoto },
   },
   elagage: {
     tag: "ÉLAGAGE",

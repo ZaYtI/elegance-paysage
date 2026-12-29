@@ -19,7 +19,7 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
-      VINEXT_KV_CACHE: bindings.kv(),
+      VINEXT_KV_CACHE: bindings.kv({ id: "98e3a96de41d4c42adbfad43e7f85ebf" }),
       SMTP_USER: bindings.secret(),
       GMAIL_CLIENT_ID: bindings.secret(),
       GMAIL_CLIENT_SECRET: bindings.secret(),

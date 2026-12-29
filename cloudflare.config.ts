@@ -25,7 +25,7 @@ export default defineConfig({
       GMAIL_CLIENT_SECRET: bindings.secret(),
       GMAIL_REFRESH_TOKEN: bindings.secret(),
       CONTACT_TO: bindings.secret(),
-      PANEL_SITE: bindings.text("elegance-paysage"),
+      PANEL_SITE: bindings.secret(),
       PANEL_URL: bindings.secret(),
       PANEL_SECRET: bindings.secret(),
     },
